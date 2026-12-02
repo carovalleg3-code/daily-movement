@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#1b1b1d"/>
+  <text x="256" y="330" text-anchor="middle" font-family="Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="500" font-size="250" fill="#ffffff">15</text>
+  <rect x="150" y="382" width="64" height="14" rx="7" fill="#e9d0fb"/><rect x="224" y="382" width="64" height="14" rx="7" fill="#def4a4"/><rect x="298" y="382" width="64" height="14" rx="7" fill="#cfd4fc"/>
+</svg>
