@@ -103,15 +103,11 @@ svg{flex:none}
 .ex:nth-child(3n+1) .badge{background:var(--peri)}
 .ex-main strong{font-weight:500;font-size:17px;line-height:1.25;display:block}
 .ex-main p{margin:2px 0 0;color:var(--muted);font-size:14px}
-.wt{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;font-size:13px;color:var(--muted)}
-.wt>*{white-space:nowrap}
+.wt{margin-top:6px;font-size:13px;color:var(--muted)}
 .ex>.icon{height:44px;align-self:start}
-.ex>.swap{grid-column:3;grid-row:2;align-self:center}
-@media (max-width:359px){.wt{grid-column:1/3}}
+.ex-btns{display:flex;flex-direction:column;gap:6px}
 .wt b{color:var(--ink);font-weight:500}
-.wt label{display:flex;align-items:center;gap:6px}
 input[type=number]{width:100%;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--soft);border-radius:14px;padding:8px 12px;min-height:42px;font-size:16px}
-.wt input{width:74px;min-height:36px;padding:4px 10px;border-radius:999px}
 
 /* Pastel tiles (progress, finish screen) */
 .tile{border-radius:28px;padding:18px;margin:14px 0;color:var(--on-tile)}
@@ -514,10 +510,9 @@ function todayView(t) {
         ${wk.moves.map((m, i) => `
         <li class="ex"><span class="badge">${i + 1}</span>
           <div class="ex-main"><strong>${esc(m.name)}</strong><p>${esc(m.cue)}</p>
+            <div class="wt">${m.rec === 'Bodyweight' ? '<b>Bodyweight</b>' : actual(m.name) === '' ? `Suggested <b>${esc(m.rec)}</b>` : `Your weight <b>${perSide(m.rec) ? '2 × ' : ''}${actual(m.name)} lb</b>`}</div>
           </div>
-          <button class="icon play" data-action="preview" data-name="${esc(m.name)}" aria-label="Video guide for ${esc(m.name)}">${icon('play')}</button>
-          ${isToday && !wk.recovery ? `<button class="icon swap" data-action="swap" data-i="${i}" aria-label="Swap ${esc(m.name)} for another exercise">${icon('swap')}</button>` : ''}
-          <div class="wt">${m.rec === 'Bodyweight' ? '<b>Bodyweight</b>' : `<span>Suggested <b>${esc(m.rec)}</b></span><label>Yours<input type="number" min="0" step="0.5" inputmode="decimal" value="${actual(m.name)}" placeholder="${suggest(m.rec)}" data-change="weight" data-name="${esc(m.name)}" aria-label="Your weight for ${esc(m.name)} in pounds${perSide(m.rec) ? ' per dumbbell' : ''}">${perSide(m.rec) ? 'lb each' : 'lb'}</label>`}</div>
+          <div class="ex-btns"><button class="icon play" data-action="preview" data-name="${esc(m.name)}" aria-label="Video guide for ${esc(m.name)}">${icon('play')}</button>${isToday && !wk.recovery ? `<button class="icon" data-action="swap" data-i="${i}" aria-label="Swap ${esc(m.name)} for another exercise">${icon('swap')}</button>` : ''}</div>
         </li>`).join('')}
       </ul>
     </section>
