@@ -1,6 +1,6 @@
 // Offline support for "15 — Daily movement".
 // Network first: you always get the newest version when online, and the saved copy when offline.
-const CACHE = 'daily-movement-v3';
+const CACHE = 'daily-movement-v4';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'outfit.woff2'];
 
 self.addEventListener('install', event => {
